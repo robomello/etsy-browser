@@ -1,0 +1,44 @@
+# Etsy Browser Configuration
+# Copy this file to config.toml and fill in your shop details.
+#
+# To get cookies:
+# 1. Log into your Etsy shop in Chrome
+# 2. Open DevTools (F12) > Application > Cookies > https://www.etsy.com
+# 3. Right-click > "Copy all as JSON" (or use Cookie-Editor extension)
+# 4. Save the JSON to the cookie_file path below
+#
+# Or use the CLI: etsy-browser import-cookies my_shop
+
+[paths]
+# Where to store cookie files (default: ~/.etsy-browser/cookies/)
+cookies_dir = "~/.etsy-browser/cookies"
+
+# Where to store Playwright browser profiles (default: ~/.etsy-browser/profiles/)
+profiles_dir = "~/.etsy-browser/profiles"
+
+# Where to save debug screenshots (default: /tmp/etsy_screenshots/)
+screenshots_dir = "/tmp/etsy_screenshots"
+
+[rate_limits]
+# Max listing creations per hour
+max_creates_per_hour = 10
+
+# Minimum seconds between listing creations
+min_create_interval_sec = 60
+
+# Default shop alias (used when no shop is specified)
+[defaults]
+shop = "my_shop"
+
+# Shop definitions
+# Each [shops.ALIAS] section defines a shop.
+# The alias is what you use in function calls: etsy_get_listing("my_shop", "123")
+
+[shops.my_shop]
+name = "my-etsy-shop-name"
+# cookie_file is optional - defaults to {cookies_dir}/etsy-{alias}.json
+
+# Example: multiple shops
+# [shops.second_shop]
+# name = "my-second-shop"
+# cookie_file = "/custom/path/to/cookies.json"  # optional override

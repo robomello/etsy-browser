@@ -1,0 +1,33 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Config with real shop data
+config.toml
+
+# Cookie files (contain session secrets)
+*.cookies.json
+cookies/
+
+# Browser profiles (large, machine-specific)
+profiles/
+
+# Screenshots from debugging
+screenshots/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
